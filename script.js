@@ -430,3 +430,129 @@ if (contactForm) {
     
 
 }
+/* =========================================
+   CUSTOM MOUSE CURSOR
+========================================= */
+
+const cursorDot = document.querySelector(".cursor-dot");
+const cursorOutline = document.querySelector(".cursor-outline");
+
+if (cursorDot && cursorOutline && window.matchMedia("(pointer: fine)").matches) {
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let outlineX = 0;
+    let outlineY = 0;
+
+    document.addEventListener("mousemove", (e) => {
+
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        // Small dot follows immediately
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+    });
+
+    // Smooth movement for outer ring
+    function animateCursor() {
+
+        outlineX += (mouseX - outlineX) * 0.30;
+        outlineY += (mouseY - outlineY) * 0.30;
+
+        cursorOutline.style.left = `${outlineX}px`;
+        cursorOutline.style.top = `${outlineY}px`;
+
+        requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+
+    // Elements that should make the cursor grow
+    const hoverElements = document.querySelectorAll(
+        "a, button, .project-card, input, textarea, .skill-card, .social-link"
+    );
+
+    hoverElements.forEach((element) => {
+
+        element.addEventListener("mouseenter", () => {
+            cursorOutline.classList.add("cursor-hover");
+        });
+
+        element.addEventListener("mouseleave", () => {
+            cursorOutline.classList.remove("cursor-hover");
+        });
+    });
+
+
+    // Click effect
+    document.addEventListener("mousedown", () => {
+        cursorOutline.classList.add("cursor-click");
+    });
+
+    document.addEventListener("mouseup", () => {
+        cursorOutline.classList.remove("cursor-click");
+    });
+}
+/* =========================
+   BACK TO TOP
+========================= */
+
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 300) {
+            backToTop.classList.add("show");
+        } else {
+            backToTop.classList.remove("show");
+        }
+
+    });
+
+    backToTop.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    });
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left, .reveal-right"
+);
+
+const revealObserver = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("active");
+
+                revealObserver.unobserve(entry.target);
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+
+revealElements.forEach((element) => {
+    revealObserver.observe(element);
+});

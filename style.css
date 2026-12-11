@@ -14,6 +14,84 @@ html{
     transition:all 0.8s ease;
 }
 
+/* =========================================
+   CUSTOM GLOWING MOUSE CURSOR
+========================================= */
+
+@media (pointer: fine) {
+    html,
+    body,
+    body * {
+        cursor: none !important;
+    }
+}
+
+.cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: #ffffff;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 8px #00d9ff,
+        0 0 18px #7c3aed;
+}
+
+.cursor-outline {
+    width: 38px;
+    height: 38px;
+    border: 2px solid rgba(0, 217, 255, 0.75);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.25s ease,
+        height 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    box-shadow:
+        0 0 12px rgba(0, 217, 255, 0.35),
+        inset 0 0 10px rgba(124, 58, 237, 0.15);
+}
+
+/* Hover effect */
+.cursor-outline.cursor-hover {
+    width: 52px;
+    height: 52px;
+    border-color: #a855f7;
+    background: rgba(124, 58, 237, 0.08);
+    box-shadow:
+        0 0 20px rgba(168, 85, 247, 0.45),
+        inset 0 0 15px rgba(0, 217, 255, 0.15);
+}
+
+/* Click animation */
+.cursor-outline.cursor-click {
+    width: 22px;
+    height: 22px;
+    border-color: #00d9ff;
+    background: rgba(0, 217, 255, 0.15);
+}
+
+
+/* Don't show custom cursor on touch devices */
+@media (pointer: coarse) {
+    .cursor-dot,
+    .cursor-outline {
+        display: none;
+    }
+}
+
 .reveal.active{
     opacity:1;
     transform:translateY(0);
@@ -225,6 +303,14 @@ body::after{
     margin-bottom:80px;
     color:white;
 }
+.section-subtitle {
+    text-align: center;
+    max-width: 650px;
+    margin: -10px auto 40px;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+}
 
 .education-item img{
     width:100px;
@@ -295,6 +381,7 @@ body::after{
 
     transition:border-color .25s ease, background .25s ease;
 }
+
 /* Hero */
 
 .hero{
@@ -369,6 +456,17 @@ body::after{
     color:white;
     font-size:22px;
     margin-right:15px;
+}
+.socials a {
+    text-decoration: none !important;
+    color: #ffffff !important;
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.socials a:hover {
+    color: #38bdf8 !important;
+    transform: scale(1.25);
 }
 
 .hero-image img{
@@ -615,6 +713,7 @@ section h2{
     border:1px solid #38bdf8;
     color:#fff;
 }
+
 
 /* Contact */
 
@@ -989,7 +1088,172 @@ footer{
     }
 }
 
+/* ================================
+   PROJECTS - 3 CARDS PER ROW
+================================ */
 
+.projects-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 30px !important;
+    width: 100%;
+}
+
+/* Every project card stays inside its grid column */
+.projects-grid .project-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+/* Desktop: exactly 3 + 3 */
+.projects-grid .project-card:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.projects-grid .project-card:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.projects-grid .project-card:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+.projects-grid .project-card:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.projects-grid .project-card:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.projects-grid .project-card:nth-child(6) {
+    grid-column: 3;
+    grid-row: 2;
+}
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
+
+#backToTop {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+
+    font-size: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    transition: all 0.3s ease;
+
+    z-index: 99999;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.5);
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Different animation */
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal-left.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .projects-grid .project-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+    .projects-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .projects-grid .project-card:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
 /* ==========================
    PROFESSIONAL MOTION CONTROL
    Keeps the interface polished without excessive effects.
@@ -1082,7 +1346,16 @@ footer{
         line-height:1.2;
         margin-bottom:30px;
     }
-
+    .section-subtitle {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    text-align: center !important;
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+    }
     /* Hero */
     .hero{
         min-height:auto;
